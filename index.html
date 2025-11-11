@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeHub - Your Ultimate Coding Platform</title>
+    <!-- Bootstrap CSS for responsive design -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Beautiful gradient background */
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+        }
+        /* Hero section with overlay */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1461749280684-dccba630e2f6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5); /* Dark overlay for readability */
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        /* Features cards with hover effects */
+        .feature-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        .feature-icon {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+        /* Code editor simulation */
+        .code-editor {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            height: 200px;
+            overflow-y: auto;
+        }
+        /* Login form styling */
+        .login-form {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        /* Leaderboard table */
+        .leaderboard {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 2rem 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fas fa-code me-2"></i>Coder
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#problems">Problems</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#leaderboard">Leaderboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#login">Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Beautiful Background Image -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="display-4 fw-bold mb-4">Welcome to Coder</h1>
+            <p class="lead mb-4">The ultimate platform for coding challenges, collaborative editing, and skill-building. Join thousands of developers sharpening their skills daily.</p>
+            <a href="#features" class="btn btn-primary btn-lg me-3">Explore Features</a>
+            <a href="#login" class="btn btn-outline-light btn-lg">Get Started</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">All Essential Features</h2>
+            <div class="row g-4">
+                <!-- Feature 1: Online Code Editor -->
+                <div class="col-md-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-edit feature-icon"></i>
+                            <h5 class="card-title">Online Code Editor</h5>
+                            <p class="card-text">Real-time collaborative editor with syntax highlighting for multiple languages like Python, JavaScript, Java, and more.</p>
+                            <div class="code-editor">
+                                <pre>def hello_world():
+    print("Hello, CodeHub!")</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Feature 2: Coding Challenges -->
+                <div class="col-md-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-puzzle-piece feature-icon"></i>
+                            <h5 class="card-title">Coding Challenges</h5>
+                            <p class="card-text">Thousands of problems ranging from easy to hard, with detailed explanations and test cases.</p>
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="img-fluid rounded mb-3" alt="Coding Challenge Example">
+                        </div>
+                    </div>
+                </div>
+                <!-- Feature 3: Leaderboard -->
+                <div class="col-md-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-trophy feature-icon"></i>
+                            <h5 class="card-title">Global Leaderboard</h5>
+                            <p class="card-text">Compete with others and track your ranking based on solved problems and efficiency.</p>
+<img src="leaderboard.png" alt="Leaderboard" width="400">
+
+
+                        </div>
+                    </div>
+                </div>
+                <!-- Feature 4: User Dashboard -->
+                <div class="col-md-6">
+                    <div class="card feature-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="fas fa-dashboard me-2"></i>Personal Dashboard</h5>
+                            <p class="card-text">Track your progress, submissions, and streaks. Customize your learning path with personalized recommendations.</p>
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="img-fluid rounded" alt="Dashboard">
+                        </div>
+                    </div>
+                </div>
+                <!-- Feature 5: Community Forum -->
+                <div class="col-md-6">
+                    <div class="card feature-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="fas fa-comments me-2"></i>Community Forum</h5>
+                            <p class="card-text">Discuss solutions, ask questions, and collaborate with a vibrant community of developers.</p>
+                            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="img-fluid rounded" alt="Forum">
+                        </div>
+                    </div>
+                </div>
+                <!-- Feature 6: Interview Prep -->
+                <div class="col-12">
+                    <div class="card feature-card">
+                        <div class="card-body text-center">
+                            <h5 class="card-title"><i class="fas fa-briefcase feature-icon"></i>Interview Preparation</h5>
+                            <p class="card-text">Mock interviews, company-specific questions, and resume builder tools to land your dream job.</p>
+                            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" class="img-fluid rounded" alt="Interview Prep">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problems Section -->
+    <section id="problems" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Explore Problems</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5>Easy Problems</h5>
+                            <p>Start with basics: Arrays, Strings, and Loops.</p>
+                            <a href="#" class="btn btn-primary">Browse</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5>Medium Problems</h5>
+                            <p>Challenge yourself: Trees, Graphs, and Dynamic Programming.</p>
+                            <a href="#" class="btn btn-primary">Browse</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5>Hard Problems</h5>
+                            <p>Master advanced topics: System Design and Optimization.</p>
+                            <a href="#" class="btn btn-primary">Browse</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leaderboard Section -->
+    <section id="leaderboard" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Leaderboard</h2>
+            <div class="leaderboard">
+                <table class="table table-striped mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Rank</th>
+                            <th>User</th>
+                            <th>Problems Solved</th>
+                            <th>Score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td><i class="fas fa-crown text-warning"></i> Anshikha Chauchan </td>
+                            <td>1500</td>
+                            <td>4500</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Pratibha Negi</td>
+                            <td>1420</td>
+                            <td>4260</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Arya</td>
+                            <td>1350</td>
+                            <td>4050</td>
+                        </tr>
+                         <tr>
+                            <td>3</td>
+                            <td>Riya</td>
+                            <td>1345</td>
+                            <td>4040</td>
+                        </tr>
+                        <!-- Add more rows as needed -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login/Signup Section -->
+    <section id="login" class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="login-form">
+                        <h3 class="text-center mb-4">Sign Up / Login</h3>
+                        <form>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="password" required>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary">Login</button>
+                                <button type="button" class="btn btn-outline-primary">Sign Up</button>
+                            </div>
+                            <div class="text-center mt-3">
+                                <small>Or continue with <a href="#">Google</a> / <a href="#">GitHub</a></small>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <p>&copy; 2023 CodeHub. All rights reserved. | <a href="#" class="text-white">Privacy Policy</a> | <a href="#" class="text-white">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Simple JS for smooth scrolling -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
